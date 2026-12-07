@@ -1,0 +1,16 @@
+{
+  "name": "dsa-study",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Data structures and algorithms practice, run in the terminal",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node run.js",
+    "watch": "node run.js --watch",
+    "debug": "node run.js --debug",
+    "test": "node --test"
+  }
+}
