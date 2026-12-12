@@ -43,9 +43,18 @@ if (!chapter) {
 }
 
 const files = filesOf(chapter);
-const file = [name, `${name}.js`, `${name}.mjs`, `${name}.ts`].find((f) =>
+let file = [name, `${name}.js`, `${name}.mjs`, `${name}.ts`].find((f) =>
     files.includes(f)
 );
+if (!file && name) {
+    // Fall back to a unique prefix, such as "02-08" for "02-08-what-does-it-do.js"
+    const matches = files.filter((f) => f.startsWith(name));
+    if (matches.length === 1) {
+        file = matches[0];
+    } else if (matches.length > 1) {
+        fail(`"${name}" matches several files: ${matches.join(", ")}`);
+    }
+}
 if (!file) {
     fail(
         `${name ? `No file "${name}"` : "Name a file"} in ${chapter}. ` +
