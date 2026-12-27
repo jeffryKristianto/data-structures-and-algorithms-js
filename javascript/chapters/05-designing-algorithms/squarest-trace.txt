@@ -1,0 +1,639 @@
+Full call trace of squarest.js: solve(50, [15, 9, 30, 21, 19, 3, 12, 6, 25, 27])
+
+Each line is one call to solve(). "take X" / "skip X" is the branch that produced the call
+(left / right side of the ||). Indentation = recursion depth. The search stops at the first FOUND.
+
+Totals: 630 calls, 201 "too high", 112 "no dolls left", 1 FOUND.
+  - take 15 branch: lines 11-263 (253 calls), all fail
+  - skip 15 branch: lines 264-639 (376 calls), ends with the solution [19, 6, 25]
+
+solve([15, 9, 30, 21, 19, 3, 12, 6, 25, 27], score 0, dropped [])
+│  take 15: solve([9, 30, 21, 19, 3, 12, 6, 25, 27], score 15, dropped [15])
+│  │  take 9: solve([30, 21, 19, 3, 12, 6, 25, 27], score 24, dropped [15, 9])
+│  │  │  take 30: solve([21, 19, 3, 12, 6, 25, 27], score 54, dropped [15, 9, 30])  → too high, null
+│  │  │  skip 30: solve([21, 19, 3, 12, 6, 25, 27], score 24, dropped [15, 9])
+│  │  │  │  take 21: solve([19, 3, 12, 6, 25, 27], score 45, dropped [15, 9, 21])
+│  │  │  │  │  take 19: solve([3, 12, 6, 25, 27], score 64, dropped [15, 9, 21, 19])  → too high, null
+│  │  │  │  │  skip 19: solve([3, 12, 6, 25, 27], score 45, dropped [15, 9, 21])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 48, dropped [15, 9, 21, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 60, dropped [15, 9, 21, 3, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 48, dropped [15, 9, 21, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 54, dropped [15, 9, 21, 3, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 48, dropped [15, 9, 21, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 73, dropped [15, 9, 21, 3, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 48, dropped [15, 9, 21, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 75, dropped [15, 9, 21, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 48, dropped [15, 9, 21, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 45, dropped [15, 9, 21])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 57, dropped [15, 9, 21, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 45, dropped [15, 9, 21])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 51, dropped [15, 9, 21, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 45, dropped [15, 9, 21])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 70, dropped [15, 9, 21, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 45, dropped [15, 9, 21])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 72, dropped [15, 9, 21, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 45, dropped [15, 9, 21])  → no dolls left, null
+│  │  │  │  skip 21: solve([19, 3, 12, 6, 25, 27], score 24, dropped [15, 9])
+│  │  │  │  │  take 19: solve([3, 12, 6, 25, 27], score 43, dropped [15, 9, 19])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 46, dropped [15, 9, 19, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 58, dropped [15, 9, 19, 3, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 46, dropped [15, 9, 19, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 52, dropped [15, 9, 19, 3, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 46, dropped [15, 9, 19, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 71, dropped [15, 9, 19, 3, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 46, dropped [15, 9, 19, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 73, dropped [15, 9, 19, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 46, dropped [15, 9, 19, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 43, dropped [15, 9, 19])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 55, dropped [15, 9, 19, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 43, dropped [15, 9, 19])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 49, dropped [15, 9, 19, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 74, dropped [15, 9, 19, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 49, dropped [15, 9, 19, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 76, dropped [15, 9, 19, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 49, dropped [15, 9, 19, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 43, dropped [15, 9, 19])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 68, dropped [15, 9, 19, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 43, dropped [15, 9, 19])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 70, dropped [15, 9, 19, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 43, dropped [15, 9, 19])  → no dolls left, null
+│  │  │  │  │  skip 19: solve([3, 12, 6, 25, 27], score 24, dropped [15, 9])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 27, dropped [15, 9, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 39, dropped [15, 9, 3, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 45, dropped [15, 9, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 70, dropped [15, 9, 3, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 45, dropped [15, 9, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 72, dropped [15, 9, 3, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 45, dropped [15, 9, 3, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 39, dropped [15, 9, 3, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 64, dropped [15, 9, 3, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 39, dropped [15, 9, 3, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 66, dropped [15, 9, 3, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 39, dropped [15, 9, 3, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 27, dropped [15, 9, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 33, dropped [15, 9, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 58, dropped [15, 9, 3, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 33, dropped [15, 9, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 60, dropped [15, 9, 3, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 33, dropped [15, 9, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 27, dropped [15, 9, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 52, dropped [15, 9, 3, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 27, dropped [15, 9, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 54, dropped [15, 9, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 27, dropped [15, 9, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 24, dropped [15, 9])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 36, dropped [15, 9, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 42, dropped [15, 9, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 67, dropped [15, 9, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 42, dropped [15, 9, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 69, dropped [15, 9, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 42, dropped [15, 9, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 36, dropped [15, 9, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 61, dropped [15, 9, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 36, dropped [15, 9, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 63, dropped [15, 9, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 36, dropped [15, 9, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 24, dropped [15, 9])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 30, dropped [15, 9, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 55, dropped [15, 9, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 30, dropped [15, 9, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 57, dropped [15, 9, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 30, dropped [15, 9, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 24, dropped [15, 9])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 49, dropped [15, 9, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 76, dropped [15, 9, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 49, dropped [15, 9, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 24, dropped [15, 9])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 51, dropped [15, 9, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 24, dropped [15, 9])  → no dolls left, null
+│  │  skip 9: solve([30, 21, 19, 3, 12, 6, 25, 27], score 15, dropped [15])
+│  │  │  take 30: solve([21, 19, 3, 12, 6, 25, 27], score 45, dropped [15, 30])
+│  │  │  │  take 21: solve([19, 3, 12, 6, 25, 27], score 66, dropped [15, 30, 21])  → too high, null
+│  │  │  │  skip 21: solve([19, 3, 12, 6, 25, 27], score 45, dropped [15, 30])
+│  │  │  │  │  take 19: solve([3, 12, 6, 25, 27], score 64, dropped [15, 30, 19])  → too high, null
+│  │  │  │  │  skip 19: solve([3, 12, 6, 25, 27], score 45, dropped [15, 30])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 48, dropped [15, 30, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 60, dropped [15, 30, 3, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 48, dropped [15, 30, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 54, dropped [15, 30, 3, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 48, dropped [15, 30, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 73, dropped [15, 30, 3, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 48, dropped [15, 30, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 75, dropped [15, 30, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 48, dropped [15, 30, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 45, dropped [15, 30])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 57, dropped [15, 30, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 45, dropped [15, 30])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 51, dropped [15, 30, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 45, dropped [15, 30])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 70, dropped [15, 30, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 45, dropped [15, 30])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 72, dropped [15, 30, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 45, dropped [15, 30])  → no dolls left, null
+│  │  │  skip 30: solve([21, 19, 3, 12, 6, 25, 27], score 15, dropped [15])
+│  │  │  │  take 21: solve([19, 3, 12, 6, 25, 27], score 36, dropped [15, 21])
+│  │  │  │  │  take 19: solve([3, 12, 6, 25, 27], score 55, dropped [15, 21, 19])  → too high, null
+│  │  │  │  │  skip 19: solve([3, 12, 6, 25, 27], score 36, dropped [15, 21])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 39, dropped [15, 21, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 51, dropped [15, 21, 3, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 39, dropped [15, 21, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 45, dropped [15, 21, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 70, dropped [15, 21, 3, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 45, dropped [15, 21, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 72, dropped [15, 21, 3, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 45, dropped [15, 21, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 39, dropped [15, 21, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 64, dropped [15, 21, 3, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 39, dropped [15, 21, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 66, dropped [15, 21, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 39, dropped [15, 21, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 36, dropped [15, 21])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 48, dropped [15, 21, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 54, dropped [15, 21, 12, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 48, dropped [15, 21, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 73, dropped [15, 21, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 48, dropped [15, 21, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 75, dropped [15, 21, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 48, dropped [15, 21, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 36, dropped [15, 21])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 42, dropped [15, 21, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 67, dropped [15, 21, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 42, dropped [15, 21, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 69, dropped [15, 21, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 42, dropped [15, 21, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 36, dropped [15, 21])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 61, dropped [15, 21, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 36, dropped [15, 21])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 63, dropped [15, 21, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 36, dropped [15, 21])  → no dolls left, null
+│  │  │  │  skip 21: solve([19, 3, 12, 6, 25, 27], score 15, dropped [15])
+│  │  │  │  │  take 19: solve([3, 12, 6, 25, 27], score 34, dropped [15, 19])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 37, dropped [15, 19, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 49, dropped [15, 19, 3, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 55, dropped [15, 19, 3, 12, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 49, dropped [15, 19, 3, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 74, dropped [15, 19, 3, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 49, dropped [15, 19, 3, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 76, dropped [15, 19, 3, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 49, dropped [15, 19, 3, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 37, dropped [15, 19, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 43, dropped [15, 19, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 68, dropped [15, 19, 3, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 43, dropped [15, 19, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 70, dropped [15, 19, 3, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 43, dropped [15, 19, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 37, dropped [15, 19, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 62, dropped [15, 19, 3, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 37, dropped [15, 19, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 64, dropped [15, 19, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 37, dropped [15, 19, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 34, dropped [15, 19])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 46, dropped [15, 19, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 52, dropped [15, 19, 12, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 46, dropped [15, 19, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 71, dropped [15, 19, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 46, dropped [15, 19, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 73, dropped [15, 19, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 46, dropped [15, 19, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 34, dropped [15, 19])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 40, dropped [15, 19, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 65, dropped [15, 19, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 40, dropped [15, 19, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 67, dropped [15, 19, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 40, dropped [15, 19, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 34, dropped [15, 19])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 59, dropped [15, 19, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 34, dropped [15, 19])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 61, dropped [15, 19, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 34, dropped [15, 19])  → no dolls left, null
+│  │  │  │  │  skip 19: solve([3, 12, 6, 25, 27], score 15, dropped [15])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 18, dropped [15, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 30, dropped [15, 3, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 36, dropped [15, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 61, dropped [15, 3, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 36, dropped [15, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 63, dropped [15, 3, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 36, dropped [15, 3, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 30, dropped [15, 3, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 55, dropped [15, 3, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 30, dropped [15, 3, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 57, dropped [15, 3, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 30, dropped [15, 3, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 18, dropped [15, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 24, dropped [15, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 49, dropped [15, 3, 6, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 76, dropped [15, 3, 6, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 49, dropped [15, 3, 6, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 24, dropped [15, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 51, dropped [15, 3, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 24, dropped [15, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 18, dropped [15, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 43, dropped [15, 3, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 70, dropped [15, 3, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 43, dropped [15, 3, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 18, dropped [15, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 45, dropped [15, 3, 27])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 18, dropped [15, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 15, dropped [15])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 27, dropped [15, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 33, dropped [15, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 58, dropped [15, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 33, dropped [15, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 60, dropped [15, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 33, dropped [15, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 27, dropped [15, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 52, dropped [15, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 27, dropped [15, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 54, dropped [15, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 27, dropped [15, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 15, dropped [15])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 21, dropped [15, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 46, dropped [15, 6, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 73, dropped [15, 6, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 46, dropped [15, 6, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 21, dropped [15, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 48, dropped [15, 6, 27])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 21, dropped [15, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 15, dropped [15])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 40, dropped [15, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 67, dropped [15, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 40, dropped [15, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 15, dropped [15])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 42, dropped [15, 27])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 15, dropped [15])  → no dolls left, null
+│  skip 15: solve([9, 30, 21, 19, 3, 12, 6, 25, 27], score 0, dropped [])
+│  │  take 9: solve([30, 21, 19, 3, 12, 6, 25, 27], score 9, dropped [9])
+│  │  │  take 30: solve([21, 19, 3, 12, 6, 25, 27], score 39, dropped [9, 30])
+│  │  │  │  take 21: solve([19, 3, 12, 6, 25, 27], score 60, dropped [9, 30, 21])  → too high, null
+│  │  │  │  skip 21: solve([19, 3, 12, 6, 25, 27], score 39, dropped [9, 30])
+│  │  │  │  │  take 19: solve([3, 12, 6, 25, 27], score 58, dropped [9, 30, 19])  → too high, null
+│  │  │  │  │  skip 19: solve([3, 12, 6, 25, 27], score 39, dropped [9, 30])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 42, dropped [9, 30, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 54, dropped [9, 30, 3, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 42, dropped [9, 30, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 48, dropped [9, 30, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 73, dropped [9, 30, 3, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 48, dropped [9, 30, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 75, dropped [9, 30, 3, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 48, dropped [9, 30, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 42, dropped [9, 30, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 67, dropped [9, 30, 3, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 42, dropped [9, 30, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 69, dropped [9, 30, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 42, dropped [9, 30, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 39, dropped [9, 30])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 51, dropped [9, 30, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 39, dropped [9, 30])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 45, dropped [9, 30, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 70, dropped [9, 30, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 45, dropped [9, 30, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 72, dropped [9, 30, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 45, dropped [9, 30, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 39, dropped [9, 30])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 64, dropped [9, 30, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 39, dropped [9, 30])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 66, dropped [9, 30, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 39, dropped [9, 30])  → no dolls left, null
+│  │  │  skip 30: solve([21, 19, 3, 12, 6, 25, 27], score 9, dropped [9])
+│  │  │  │  take 21: solve([19, 3, 12, 6, 25, 27], score 30, dropped [9, 21])
+│  │  │  │  │  take 19: solve([3, 12, 6, 25, 27], score 49, dropped [9, 21, 19])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 52, dropped [9, 21, 19, 3])  → too high, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 49, dropped [9, 21, 19])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 61, dropped [9, 21, 19, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 49, dropped [9, 21, 19])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 55, dropped [9, 21, 19, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 49, dropped [9, 21, 19])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 74, dropped [9, 21, 19, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 49, dropped [9, 21, 19])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 76, dropped [9, 21, 19, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 49, dropped [9, 21, 19])  → no dolls left, null
+│  │  │  │  │  skip 19: solve([3, 12, 6, 25, 27], score 30, dropped [9, 21])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 33, dropped [9, 21, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 45, dropped [9, 21, 3, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 51, dropped [9, 21, 3, 12, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 45, dropped [9, 21, 3, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 70, dropped [9, 21, 3, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 45, dropped [9, 21, 3, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 72, dropped [9, 21, 3, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 45, dropped [9, 21, 3, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 33, dropped [9, 21, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 39, dropped [9, 21, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 64, dropped [9, 21, 3, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 39, dropped [9, 21, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 66, dropped [9, 21, 3, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 39, dropped [9, 21, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 33, dropped [9, 21, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 58, dropped [9, 21, 3, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 33, dropped [9, 21, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 60, dropped [9, 21, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 33, dropped [9, 21, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 30, dropped [9, 21])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 42, dropped [9, 21, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 48, dropped [9, 21, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 73, dropped [9, 21, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 48, dropped [9, 21, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 75, dropped [9, 21, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 48, dropped [9, 21, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 42, dropped [9, 21, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 67, dropped [9, 21, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 42, dropped [9, 21, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 69, dropped [9, 21, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 42, dropped [9, 21, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 30, dropped [9, 21])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 36, dropped [9, 21, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 61, dropped [9, 21, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 36, dropped [9, 21, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 63, dropped [9, 21, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 36, dropped [9, 21, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 30, dropped [9, 21])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 55, dropped [9, 21, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 30, dropped [9, 21])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 57, dropped [9, 21, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 30, dropped [9, 21])  → no dolls left, null
+│  │  │  │  skip 21: solve([19, 3, 12, 6, 25, 27], score 9, dropped [9])
+│  │  │  │  │  take 19: solve([3, 12, 6, 25, 27], score 28, dropped [9, 19])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 31, dropped [9, 19, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 43, dropped [9, 19, 3, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 49, dropped [9, 19, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 74, dropped [9, 19, 3, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 49, dropped [9, 19, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 76, dropped [9, 19, 3, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 49, dropped [9, 19, 3, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 43, dropped [9, 19, 3, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 68, dropped [9, 19, 3, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 43, dropped [9, 19, 3, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 70, dropped [9, 19, 3, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 43, dropped [9, 19, 3, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 31, dropped [9, 19, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 37, dropped [9, 19, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 62, dropped [9, 19, 3, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 37, dropped [9, 19, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 64, dropped [9, 19, 3, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 37, dropped [9, 19, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 31, dropped [9, 19, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 56, dropped [9, 19, 3, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 31, dropped [9, 19, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 58, dropped [9, 19, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 31, dropped [9, 19, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 28, dropped [9, 19])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 40, dropped [9, 19, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 46, dropped [9, 19, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 71, dropped [9, 19, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 46, dropped [9, 19, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 73, dropped [9, 19, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 46, dropped [9, 19, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 40, dropped [9, 19, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 65, dropped [9, 19, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 40, dropped [9, 19, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 67, dropped [9, 19, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 40, dropped [9, 19, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 28, dropped [9, 19])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 34, dropped [9, 19, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 59, dropped [9, 19, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 34, dropped [9, 19, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 61, dropped [9, 19, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 34, dropped [9, 19, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 28, dropped [9, 19])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 53, dropped [9, 19, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 28, dropped [9, 19])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 55, dropped [9, 19, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 28, dropped [9, 19])  → no dolls left, null
+│  │  │  │  │  skip 19: solve([3, 12, 6, 25, 27], score 9, dropped [9])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 12, dropped [9, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 24, dropped [9, 3, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 30, dropped [9, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 55, dropped [9, 3, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 30, dropped [9, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 57, dropped [9, 3, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 30, dropped [9, 3, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 24, dropped [9, 3, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 49, dropped [9, 3, 12, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 76, dropped [9, 3, 12, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 49, dropped [9, 3, 12, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 24, dropped [9, 3, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 51, dropped [9, 3, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 24, dropped [9, 3, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 12, dropped [9, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 18, dropped [9, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 43, dropped [9, 3, 6, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 70, dropped [9, 3, 6, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 43, dropped [9, 3, 6, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 18, dropped [9, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 45, dropped [9, 3, 6, 27])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 18, dropped [9, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 12, dropped [9, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 37, dropped [9, 3, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 64, dropped [9, 3, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 37, dropped [9, 3, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 12, dropped [9, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 39, dropped [9, 3, 27])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 12, dropped [9, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 9, dropped [9])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 21, dropped [9, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 27, dropped [9, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 52, dropped [9, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 27, dropped [9, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 54, dropped [9, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 27, dropped [9, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 21, dropped [9, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 46, dropped [9, 12, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 73, dropped [9, 12, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 46, dropped [9, 12, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 21, dropped [9, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 48, dropped [9, 12, 27])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 21, dropped [9, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 9, dropped [9])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 15, dropped [9, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 40, dropped [9, 6, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 67, dropped [9, 6, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 40, dropped [9, 6, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 15, dropped [9, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 42, dropped [9, 6, 27])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 15, dropped [9, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 9, dropped [9])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 34, dropped [9, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 61, dropped [9, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 34, dropped [9, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 9, dropped [9])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 36, dropped [9, 27])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 9, dropped [9])  → no dolls left, null
+│  │  skip 9: solve([30, 21, 19, 3, 12, 6, 25, 27], score 0, dropped [])
+│  │  │  take 30: solve([21, 19, 3, 12, 6, 25, 27], score 30, dropped [30])
+│  │  │  │  take 21: solve([19, 3, 12, 6, 25, 27], score 51, dropped [30, 21])  → too high, null
+│  │  │  │  skip 21: solve([19, 3, 12, 6, 25, 27], score 30, dropped [30])
+│  │  │  │  │  take 19: solve([3, 12, 6, 25, 27], score 49, dropped [30, 19])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 52, dropped [30, 19, 3])  → too high, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 49, dropped [30, 19])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 61, dropped [30, 19, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 49, dropped [30, 19])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 55, dropped [30, 19, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 49, dropped [30, 19])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 74, dropped [30, 19, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 49, dropped [30, 19])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 76, dropped [30, 19, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 49, dropped [30, 19])  → no dolls left, null
+│  │  │  │  │  skip 19: solve([3, 12, 6, 25, 27], score 30, dropped [30])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 33, dropped [30, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 45, dropped [30, 3, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 51, dropped [30, 3, 12, 6])  → too high, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 45, dropped [30, 3, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 70, dropped [30, 3, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 45, dropped [30, 3, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 72, dropped [30, 3, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 45, dropped [30, 3, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 33, dropped [30, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 39, dropped [30, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 64, dropped [30, 3, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 39, dropped [30, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 66, dropped [30, 3, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 39, dropped [30, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 33, dropped [30, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 58, dropped [30, 3, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 33, dropped [30, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 60, dropped [30, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 33, dropped [30, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 30, dropped [30])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 42, dropped [30, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 48, dropped [30, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 73, dropped [30, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 48, dropped [30, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 75, dropped [30, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 48, dropped [30, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 42, dropped [30, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 67, dropped [30, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 42, dropped [30, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 69, dropped [30, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 42, dropped [30, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 30, dropped [30])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 36, dropped [30, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 61, dropped [30, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 36, dropped [30, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 63, dropped [30, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 36, dropped [30, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 30, dropped [30])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 55, dropped [30, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 30, dropped [30])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 57, dropped [30, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 30, dropped [30])  → no dolls left, null
+│  │  │  skip 30: solve([21, 19, 3, 12, 6, 25, 27], score 0, dropped [])
+│  │  │  │  take 21: solve([19, 3, 12, 6, 25, 27], score 21, dropped [21])
+│  │  │  │  │  take 19: solve([3, 12, 6, 25, 27], score 40, dropped [21, 19])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 43, dropped [21, 19, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 55, dropped [21, 19, 3, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 43, dropped [21, 19, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 49, dropped [21, 19, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 74, dropped [21, 19, 3, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 49, dropped [21, 19, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 76, dropped [21, 19, 3, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 49, dropped [21, 19, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 43, dropped [21, 19, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 68, dropped [21, 19, 3, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 43, dropped [21, 19, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 70, dropped [21, 19, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 43, dropped [21, 19, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 40, dropped [21, 19])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 52, dropped [21, 19, 12])  → too high, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 40, dropped [21, 19])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 46, dropped [21, 19, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 71, dropped [21, 19, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 46, dropped [21, 19, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 73, dropped [21, 19, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 46, dropped [21, 19, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 40, dropped [21, 19])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 65, dropped [21, 19, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 40, dropped [21, 19])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 67, dropped [21, 19, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 40, dropped [21, 19])  → no dolls left, null
+│  │  │  │  │  skip 19: solve([3, 12, 6, 25, 27], score 21, dropped [21])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 24, dropped [21, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 36, dropped [21, 3, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 42, dropped [21, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 67, dropped [21, 3, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 42, dropped [21, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 69, dropped [21, 3, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 42, dropped [21, 3, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 36, dropped [21, 3, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 61, dropped [21, 3, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 36, dropped [21, 3, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 63, dropped [21, 3, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 36, dropped [21, 3, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 24, dropped [21, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 30, dropped [21, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 55, dropped [21, 3, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 30, dropped [21, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 57, dropped [21, 3, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 30, dropped [21, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 24, dropped [21, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 49, dropped [21, 3, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 76, dropped [21, 3, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 49, dropped [21, 3, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 24, dropped [21, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 51, dropped [21, 3, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 24, dropped [21, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 21, dropped [21])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 33, dropped [21, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 39, dropped [21, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 64, dropped [21, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 39, dropped [21, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 66, dropped [21, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 39, dropped [21, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 33, dropped [21, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 58, dropped [21, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 33, dropped [21, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 60, dropped [21, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 33, dropped [21, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 21, dropped [21])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 27, dropped [21, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 52, dropped [21, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 27, dropped [21, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 54, dropped [21, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 27, dropped [21, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 21, dropped [21])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 46, dropped [21, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 73, dropped [21, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 46, dropped [21, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 21, dropped [21])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 48, dropped [21, 27])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 21, dropped [21])  → no dolls left, null
+│  │  │  │  skip 21: solve([19, 3, 12, 6, 25, 27], score 0, dropped [])
+│  │  │  │  │  take 19: solve([3, 12, 6, 25, 27], score 19, dropped [19])
+│  │  │  │  │  │  take 3: solve([12, 6, 25, 27], score 22, dropped [19, 3])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 34, dropped [19, 3, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 40, dropped [19, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 65, dropped [19, 3, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 40, dropped [19, 3, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 67, dropped [19, 3, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 40, dropped [19, 3, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 34, dropped [19, 3, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 59, dropped [19, 3, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 34, dropped [19, 3, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 61, dropped [19, 3, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 34, dropped [19, 3, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 22, dropped [19, 3])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 28, dropped [19, 3, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 53, dropped [19, 3, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 28, dropped [19, 3, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 55, dropped [19, 3, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 28, dropped [19, 3, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 22, dropped [19, 3])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 47, dropped [19, 3, 25])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 74, dropped [19, 3, 25, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 47, dropped [19, 3, 25])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 22, dropped [19, 3])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 49, dropped [19, 3, 27])  → no dolls left, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 22, dropped [19, 3])  → no dolls left, null
+│  │  │  │  │  │  skip 3: solve([12, 6, 25, 27], score 19, dropped [19])
+│  │  │  │  │  │  │  take 12: solve([6, 25, 27], score 31, dropped [19, 12])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 37, dropped [19, 12, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 62, dropped [19, 12, 6, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 37, dropped [19, 12, 6])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 64, dropped [19, 12, 6, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 37, dropped [19, 12, 6])  → no dolls left, null
+│  │  │  │  │  │  │  │  skip 6: solve([25, 27], score 31, dropped [19, 12])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 56, dropped [19, 12, 25])  → too high, null
+│  │  │  │  │  │  │  │  │  skip 25: solve([27], score 31, dropped [19, 12])
+│  │  │  │  │  │  │  │  │  │  take 27: solve([], score 58, dropped [19, 12, 27])  → too high, null
+│  │  │  │  │  │  │  │  │  │  skip 27: solve([], score 31, dropped [19, 12])  → no dolls left, null
+│  │  │  │  │  │  │  skip 12: solve([6, 25, 27], score 19, dropped [19])
+│  │  │  │  │  │  │  │  take 6: solve([25, 27], score 25, dropped [19, 6])
+│  │  │  │  │  │  │  │  │  take 25: solve([27], score 50, dropped [19, 6, 25])  → FOUND [19, 6, 25]
